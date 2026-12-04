@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} | RoadCare{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-intro"><p class="eyebrow">COMMUNITY REPORT</p><h1>{{ page_title }}</h1><p class="muted">Share a few details so the right team can understand the issue.</p></div>
+    <form method="post" class="panel main-form">
+        {% csrf_token %}
+        <label>Complaint title *</label><input name="title" required maxlength="120" value="{{ form_data.title|default:'' }}" placeholder="Example: Large pothole near the bus stop">
+        <div class="two-col">
+            <div><label>Category *</label><select name="category" required><option value="">Select category</option>{% for value in categories %}<option value="{{ value }}" {% if form_data.category == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+            <div><label>Severity *</label><select name="severity" required><option value="">Select severity</option>{% for value in severities %}<option value="{{ value }}" {% if form_data.severity == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+        </div>
+        <label>Location / Street address *</label><input name="location" required value="{{ form_data.location|default:'' }}" placeholder="Street, landmark or locality">
+        <label>Area / Ward</label><input name="area" value="{{ form_data.area|default:'' }}" placeholder="Area or ward name">
+        <label>Description *</label><textarea name="description" rows="5" required placeholder="Describe what happened and any details that may help...">{{ form_data.description|default:'' }}</textarea>
+        <div class="form-actions"><button class="button primary">Save Complaint</button><a class="button light" href="{% url 'complaint_list' %}">Cancel</a></div>
+    </form>
+</div>
+{% endblock %}

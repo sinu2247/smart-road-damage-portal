@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Delete Complaint | RoadCare{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card">
+    <p class="eyebrow">CONFIRM ACTION</p><h1>Delete this complaint?</h1>
+    <p class="muted">You are about to delete “{{ complaint.title }}”. This cannot be undone.</p>
+    <form method="post">{% csrf_token %}<button class="button danger full">Yes, delete complaint</button></form>
+    <p class="form-foot"><a href="{% url 'complaint_detail' complaint_id=complaint.id %}">Go back</a></p>
+</div></div>
+{% endblock %}

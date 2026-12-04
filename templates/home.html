@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}RoadCare | Report Road Issues{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">BETTER ROADS, STRONGER COMMUNITIES</p>
+        <h1>See a road problem?<br><span>Let’s get it fixed.</span></h1>
+        <p class="hero-copy">Report potholes, damaged roads and other public infrastructure issues. Follow the progress of your complaint in one simple place.</p>
+        <div class="actions">
+            <a class="button primary" href="{% url 'register' %}">Get Started</a>
+            <a class="button light" href="{% url 'login' %}">Login</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <div class="road-icon">⌁</div>
+        <h3>Report. Track. Improve.</h3>
+        <p>A simple way for citizens and municipal teams to work together.</p>
+        <div class="mini-stats"><span>01 <small>Report an issue</small></span><span>02 <small>Track progress</small></span><span>03 <small>See the update</small></span></div>
+    </div>
+</section>
+<section class="feature-row">
+    <div><b>Easy reporting</b><p>Share the location and details of a road issue.</p></div>
+    <div><b>Clear updates</b><p>Check whether a complaint is under review or resolved.</p></div>
+    <div><b>Community focused</b><p>Help bring local infrastructure issues to attention.</p></div>
+</section>
+{% endblock %}

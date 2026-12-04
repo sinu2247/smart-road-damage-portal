@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Create Account | RoadCare{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">JOIN YOUR COMMUNITY</p>
+        <h1>Create your account</h1>
+        <p class="muted">Register to report and track road issues.</p>
+        <form method="post">
+            {% csrf_token %}
+            <label>Username</label><input name="username" required placeholder="Choose a username">
+            <label>Email address</label><input type="email" name="email" required placeholder="you@example.com">
+            <label>Password</label><input type="password" name="password" required minlength="8" placeholder="At least 8 characters">
+            <label>Confirm password</label><input type="password" name="confirm_password" required placeholder="Enter password again">
+            <button class="button primary full">Create Account</button>
+        </form>
+        <p class="form-foot">Already registered? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+</div>
+{% endblock %}

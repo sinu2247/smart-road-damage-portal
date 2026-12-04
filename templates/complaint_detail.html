@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Complaint Details | RoadCare{% endblock %}
+{% block content %}
+<div class="heading-row"><div><p class="eyebrow">COMPLAINT DETAILS</p><h1>{{ complaint.title }}</h1><p class="muted">Reported by {{ complaint.created_by }} · {{ complaint.created_at|date:"d M Y, h:i A" }}</p></div><span class="status large">{{ complaint.status }}</span></div>
+<div class="content-grid detail-grid">
+    <section class="panel">
+        <h2>Issue information</h2>
+        <div class="detail-list">
+            <div><small>Category</small><b>{{ complaint.category }}</b></div>
+            <div><small>Severity</small><b>{{ complaint.severity }}</b></div>
+            <div><small>Location</small><b>{{ complaint.location }}</b></div>
+            <div><small>Area / Ward</small><b>{{ complaint.area|default:"Not provided" }}</b></div>
+            <div class="wide"><small>Description</small><p>{{ complaint.description }}</p></div>
+            <div><small>Assigned officer</small><b>{{ complaint.assigned_officer|default:"Not assigned" }}</b></div>
+        </div>
+        <div class="form-actions">
+            {% if officer or complaint.status != "Resolved" and complaint.status != "Rejected" %}
+                <a class="button light" href="{% url 'complaint_edit' complaint_id=complaint.id %}">Edit</a>
+            {% endif %}
+            <a class="button light" href="{% url 'complaint_delete' complaint_id=complaint.id %}">Delete</a>
+            <a class="button dark" href="{% url 'complaint_list' %}">Back</a>
+        </div>
+    </section>
+    <section class="panel">
+        <h2>Progress history</h2>
+        <div class="timeline">
+        {% for update in complaint.updates %}
+            <div class="timeline-item"><b>{{ update.status }}</b><small>{{ update.updated_at|date:"d M Y, h:i A" }} · {{ update.updated_by }}</small><p>{{ update.note }}</p></div>
+        {% empty %}<p class="muted">No updates yet.</p>{% endfor %}
+        </div>
+        {% if officer %}
+        <hr>
+        <h2>Officer update</h2>
+        <form method="post" action="{% url 'update_status' complaint_id=complaint.id %}">
+            {% csrf_token %}
+            <label>Status</label><select name="status">{% for value in statuses %}<option value="{{ value }}" {% if complaint.status == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+            <label>Assigned officer</label><input name="assigned_officer" value="{{ complaint.assigned_officer }}">
+            <label>Update note</label><textarea name="note" rows="3" placeholder="Add a short progress note"></textarea>
+            <button class="button primary full">Update Status</button>
+        </form>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

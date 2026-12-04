@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Complaints | RoadCare{% endblock %}
+{% block content %}
+<div class="heading-row"><div><p class="eyebrow">ROAD REPORTS</p><h1>Complaints</h1><p class="muted">Search and manage reported infrastructure issues.</p></div><a class="button primary" href="{% url 'complaint_create' %}">+ New Complaint</a></div>
+<form class="filter-form" method="get">
+    <input name="q" value="{{ search }}" placeholder="Search title, location or details">
+    <select name="status"><option value="">All statuses</option>{% for value in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+    <select name="category"><option value="">All categories</option>{% for value in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+    <button class="button dark">Search</button><a class="button light" href="{% url 'complaint_list' %}">Clear</a>
+</form>
+<section class="panel">
+{% if complaints %}
+<div class="table-wrap"><table><thead><tr><th>Complaint</th><th>Category</th><th>Area</th><th>Severity</th><th>Status</th><th>Reported by</th><th></th></tr></thead><tbody>
+{% for item in complaints %}
+<tr><td><b>{{ item.title }}</b><small>{{ item.created_at|date:"d M Y, h:i A" }}</small></td><td>{{ item.category }}</td><td>{{ item.area|default:"—" }}</td><td>{{ item.severity }}</td><td><span class="status">{{ item.status }}</span></td><td>{{ item.created_by }}</td><td><a href="{% url 'complaint_detail' complaint_id=item.id %}">View</a></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty">No matching complaints found.</div>{% endif %}
+</section>
+{% endblock %}
